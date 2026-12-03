@@ -1,0 +1,16 @@
+meta {
+  name: Get all helte
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:3000/helte
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

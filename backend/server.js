@@ -4,12 +4,15 @@ import helteRoutes from "./routers/helte.routes.js"
 
 
 const port = 3000;
-
 const app = express();
 app.use(express.json());
 app.use("/helte", helteRoutes)
 
 
+
+app.use("/byer", byerRouter);
+
+
 app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
+  console.log(`Server running on http://localhost:${port}`);
 });

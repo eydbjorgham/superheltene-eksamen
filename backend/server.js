@@ -1,8 +1,8 @@
 import express from "express";
-import { pool } from "./db.js";
+// import { pool } from "./db.js";
 
 
-// const port = 3000;
+const port = 3000;
 
 const app = express();
 app.use(express.json());

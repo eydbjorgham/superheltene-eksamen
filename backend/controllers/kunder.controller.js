@@ -21,7 +21,7 @@ export const getKunderByIdController = async (req, res) => {
 
     res.status(200).json(kunde);
   } catch (error) {
-    console.error(err);
+    console.error(error);
     res.status(500).json({ message: "Fejl ved hentning af kunde" });
   }
 };
@@ -31,7 +31,7 @@ export const createKunderController = async (req, res) => {
     const newKunde = await kunderRepository.createKunder(req.body);
     res.status(201).json(newKunde);
   } catch (error) {
-    console.error(err);
+    console.error(error);
     res.status(500).json({ message: "Fejl ved oprettelse af kunde" });
   }
 };
@@ -52,7 +52,7 @@ export const updateKunderController = async (req, res) => {
 
     res.status(200).json(updatedKunde);
   } catch (erorr) {
-    console.error(err);
+    console.error(error);
     res.status(500).json({ message: "Fejl ved opdatering af kunde" });
   }
 };
@@ -68,7 +68,7 @@ export const deleteKunderController = async (req, res) => {
 
     res.status(200).json(deletedKunde);
   } catch (error) {
-    console.error(err);
+    console.error(error);
     res.status(500).json({ message: "Fejl ved sletning af kunde" });
   }
 };

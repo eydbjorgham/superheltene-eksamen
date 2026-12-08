@@ -1,6 +1,7 @@
 import express from "express";
-import helteRoutes from "./routers/helte.routes.js";
-import byerRouter from "./routers/byer.routes.js";
+import helteRoutes from "./routers/helte.routes.js"
+import byerRouter from "./routers/byer.routes.js"
+import bookingerRouter from "./routers/bookinger.routes.js";
 import kunderRouter from "./routers/kunder.routes.js";
 import kraefterRouter from "./routers/kraefter.routes.js";
 
@@ -12,6 +13,7 @@ app.use(express.json());
 
 app.use("/helte", helteRoutes);
 app.use("/byer", byerRouter);
+app.use("/bookinger", bookingerRouter);
 app.use("/kunder", kunderRouter);
 app.use("/kraefter", kraefterRouter);
 

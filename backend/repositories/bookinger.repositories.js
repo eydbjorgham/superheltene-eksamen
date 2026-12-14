@@ -3,29 +3,36 @@ import { pool } from "../db.js";
 // SELECT alle bookinger
 export async function getAllBookinger() {
   const result = await pool.query(
-    `SELECT *,
-     CASE WHEN status = 'bekraeftet' AND slut_tid < now() THEN 'afsluttet'
-          ELSE status END AS status
-   FROM bookinger
-   ORDER BY start_tid`,
+    `SELECT id, bookingnummer, kunde_id, missionstype_id, by_id, start_tid, slut_tid,
+            CASE WHEN status = 'bekraeftet' AND slut_tid < now() THEN 'afsluttet'
+                 ELSE status END AS status,
+            pris, gebyr, note, oprettet, afbestilt_tid
+     FROM bookinger
+     ORDER BY start_tid DESC`,
   );
   return result.rows;
 }
 
 // SELECT booking via id + tilknyttede helte
 export async function getBookingById(id) {
-  const result = await pool.query("SELECT * FROM bookinger WHERE id = $1", [id]);
+  const result = await pool.query(
+    `SELECT id, bookingnummer, kunde_id, missionstype_id, by_id, start_tid, slut_tid,
+            CASE WHEN status = 'bekraeftet' AND slut_tid < now() THEN 'afsluttet'
+                 ELSE status END AS status,
+            pris, gebyr, note, oprettet, afbestilt_tid
+     FROM bookinger
+     WHERE id = $1`,
+    [id],
+  );
   if (result.rowCount === 0) {
     return null;
-  }
-
-  const helte = await pool.query("SELECT helte.id, helte.heltenavn " + "FROM booking_helte JOIN helte ON booking_helte.helt_id = helte.id " + "WHERE booking_helte.booking_id = $1", [id]);
-
-  const booking = result.rows[0];
-  booking.helte = helte.rows;
-  return booking;
 }
+ const helte = await pool.query("SELECT helte.id, helte.heltenavn " + "FROM booking_helte JOIN helte ON booking_helte.helt_id = helte.id " + "WHERE booking_helte.booking_id = $1", [id]);
 
+ const booking = result.rows[0];
+ booking.helte = helte.rows;
+ return booking;
+}
 
 export async function afbestilBooking(id, gebyr) {
   const result = await pool.query(

@@ -8,4 +8,5 @@ router.get("/:id", bookingerController.getBookingById);
 router.post("/", bookingerController.createBooking);
 router.patch("/:id/afbestil", bookingerController.afbestilBooking);
 
+
 export default router;

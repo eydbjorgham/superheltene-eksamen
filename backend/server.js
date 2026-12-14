@@ -6,6 +6,7 @@ import kunderRouter from "./routers/kunder.routes.js";
 import kraefterRouter from "./routers/kraefter.routes.js";
 
 import { pool } from "./db.js";
+import errorhandler from "./errorhandling/errorhandler.js";
 
 const port = 3000;
 const app = express();
@@ -16,6 +17,8 @@ app.use("/byer", byerRouter);
 app.use("/bookinger", bookingerRouter);
 app.use("/kunder", kunderRouter);
 app.use("/kraefter", kraefterRouter);
+
+app.use(errorhandler)
 
 pool
   .query("SELECT NOW()")

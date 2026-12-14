@@ -4,6 +4,7 @@ import HTTPError from "../errorhandling/HTTPError.js";
 
 // ========== REGLER ============
 
+// Regel: Start i fremtiden og højst 48 timers varighed
 function tjekTid(start, slut) {
     if (isNaN(start) || isNaN(slut)) {
         throw new HTTPError(400, "Ugyldig start- eller sluttid");
@@ -25,7 +26,7 @@ function tjekTid(start, slut) {
 // Regel: Nok helte til missionen
 function tjekAntal(missionstype, antalHelte) {
     if (antalHelte < missionstype.min_antal_helte) {
-        throw new HTTPError(400, `${missionstype.navn} kræver mindst ${missionstype.min_antal_helte} helte`):
+        throw new HTTPError(400, `${missionstype.navn} kræver mindst ${missionstype.min_antal_helte} helte`);
     }
 }
 

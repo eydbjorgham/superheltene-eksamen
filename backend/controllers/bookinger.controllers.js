@@ -1,15 +1,11 @@
 import * as bookingerRepository from "../repositories/bookinger.repositories.js";
 import * as helteRepository from "../repositories/helte.repositories.js";
+import * as bookingService from "../service/bookinger.service.js"
 
 // GET /bookinger
 export async function getAllBookinger(req, res) {
-  try {
-    const bookinger = await bookingerRepository.getAllBookinger();
-    res.status(200).json(bookinger);
-  } catch (error) {
-    console.log(error);
-    res.sendStatus(500);
-  }
+  const booking = await bookingService.opretBooking(req.body);
+  res.status(201).json({ message: "Booking oprettet", booking })
 }
 
 // GET /bookinger/:id
@@ -115,4 +111,16 @@ export async function removeHeltFromBooking(req, res) {
     console.log(error);
     res.sendStatus(500);
   }
+}
+
+//PATCH /bookinger/:id/afbestil
+export async function afbestilBooking(req, res) {
+  const booking = await bookingService.afbestilBooking(req.params.id);
+
+  res.status(200).json({
+    message: Number(booking.gebyr) > 0
+    ? `Booking afbestilt. Der er pålagt et gebyr på ${booking.gebyr} kr.`
+    : "Booking afbestilt uden gebyr",
+    booking,
+  });
 }

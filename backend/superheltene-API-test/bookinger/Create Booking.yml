@@ -1,0 +1,28 @@
+info:
+  name: Create Booking
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:3000/bookinger
+  body:
+    type: json
+    data: |-
+      {
+        "kunde_id": 1,
+        "missionstype_id": 1,
+        "by_id": 2,
+        "helte": [52],
+        "start_tid": "2027-03-10T14:00:00+01:00",
+        "slut_tid": "2027-03-10T16:00:00+01:00",
+        "note": "Katten hedder Mis"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

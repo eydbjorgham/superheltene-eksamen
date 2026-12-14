@@ -1,6 +1,8 @@
 import * as bookingerRepository from "../repositories/bookinger.repositories.js";
 import * as bookingService from "../service/bookinger.service.js"
+import * as kunderRepository from "../repositories/kunder.repository.js"
 import HTTPError from "../errorhandling/HTTPError.js";
+
 
 // GET /bookinger
 export async function getAllBookinger(req, res) {
@@ -32,5 +34,18 @@ export async function afbestilBooking(req, res) {
     ? `Booking afbestilt. Der er pålagt et gebyr på ${booking.gebyr} kr.`
     : "Booking afbestilt uden gebyr",
     booking,
+  });
+}
+
+// GET /kunder/:id/bookinger - så kunde kan se sin booking
+export async function getBookingForKunde(req, res) {
+  const kunde = await kunderRepository.getKunderById(req.params.id);
+  if (!kunde) {
+    throw new HTTPError("Kunde ikke fundet", 404);
+  }
+  const bookinger = await bookingerRepository.getBookingForKunde(req.params.id);
+  res.status(200).json({
+    kunde: kunde.navn, // For at få kundens navn i søgefeltet
+    bookinger: bookinger, 
   });
 }

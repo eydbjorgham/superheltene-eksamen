@@ -2,7 +2,13 @@ import { pool } from "../db.js";
 
 // SELECT alle bookinger
 export async function getAllBookinger() {
-  const result = await pool.query("SELECT * FROM bookinger");
+  const result = await pool.query(
+    `SELECT *,
+     CASE WHEN status = 'bekraeftet' AND slut_tid < now() THEN 'afsluttet'
+          ELSE status END AS status
+   FROM bookinger
+   ORDER BY start_tid`,
+  );
   return result.rows;
 }
 
@@ -89,4 +95,25 @@ export async function naesteBookingId(client) {
       "INSERT INTO booking_helte (booking_id, helt_id) VALUES ($1, $2)",
       [bookingId, heltId],
     );
+  }
+
+  // SELECT alle bookinger for en kunde (Så kunden kan se bookingen i frontenden)
+  export async function getBookingForKunde(kundeId) {
+    const result = await pool.query(
+      `SELECT b.id, b.bookingnummer, m.navn AS mission, y.navn AS by,
+            b.start_tid, b.slut_tid, b.pris, b.gebyr, b.note,
+            CASE WHEN b.status = 'bekraeftet' AND b.slut_tid < now() THEN 'afsluttet'
+                 ELSE b.status END AS status,
+            STRING_AGG(h.heltenavn, ', ' ORDER BY h.heltenavn) AS helte
+     FROM bookinger b
+     JOIN missionstyper m ON m.id = b.missionstype_id
+     JOIN byer y ON y.id = b.by_id
+     JOIN booking_helte bh ON bh.booking_id = b.id
+     JOIN helte h ON h.id = bh.helt_id
+     WHERE b.kunde_id = $1
+     GROUP BY b.id, m.navn, y.navn
+     ORDER BY b.start_tid DESC`,
+     [kundeId],
+    );
+    return result.rows;
   }

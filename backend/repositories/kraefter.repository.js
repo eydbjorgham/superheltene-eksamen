@@ -25,11 +25,3 @@ export async function updateKraefter(id, { navn, kategori, beskrivelse }) {
   );
   return result.rows[0];
 }
-
-export async function deleteKraefter(id) {
-  const result = await pool.query(
-    "DELETE FROM kraefter WHERE id = $1 RETURNING *",
-    [id]
-  );
-  return result.rows[0];
-}

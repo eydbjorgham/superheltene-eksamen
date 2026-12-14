@@ -10,6 +10,8 @@ import { pool } from "./db.js";
 const port = 3000;
 const app = express();
 app.use(express.json());
+app.use("/billeder", express.static("public/billeder"));
+
 
 app.use("/helte", helteRoutes);
 app.use("/byer", byerRouter);

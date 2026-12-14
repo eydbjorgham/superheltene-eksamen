@@ -7,18 +7,18 @@ import HTTPError from "../errorhandling/HTTPError.js";
 // Regel: Start i fremtiden og højst 48 timers varighed
 function tjekTid(start, slut) {
     if (isNaN(start) || isNaN(slut)) {
-        throw new HTTPError(400, "Ugyldig start- eller sluttid");
+        throw new HTTPError("Ugyldig start- eller sluttid", 400);
     }
     if (start <= new Date()) {
-        throw new HTTPError(400, "Starttidspunktet skal være i fremtiden");
+        throw new HTTPError("Starttidspunktet skal være i fremtiden", 400);
     }
     if (slut <= start) {
-        throw new HTTPError(400, "Sluttidspunktet skal være efter starttidspunktet");
+        throw new HTTPError("Sluttidspunktet skal være efter starttidspunktet", 400);
     }
 
     const timer = (slut - start) / (1000 * 60 * 60);
     if (timer > 48) {
-        throw new HTTPError(400, "En mission må højst vare 48 timer");
+        throw new HTTPError("En mission må højst vare 48 timer", 400);
     }
     return timer;
 }
@@ -26,7 +26,7 @@ function tjekTid(start, slut) {
 // Regel: Nok helte til missionen
 function tjekAntal(missionstype, antalHelte) {
     if (antalHelte < missionstype.min_antal_helte) {
-        throw new HTTPError(400, `${missionstype.navn} kræver mindst ${missionstype.min_antal_helte} helte`);
+        throw new HTTPError(`${missionstype.navn} kræver mindst ${missionstype.min_antal_helte} helte`, 400);
     }
 }
 
@@ -35,7 +35,7 @@ async function tjekLedighed(client, helte, start, slut) {
     for (const helt of helte) {
         const konflikt = await bookingerRepository.findOverlap(client, helt.id, start, slut);
         if (konflikt) {
-            throw new HTTPError(409, `${helt.heltenavn} er optaget eller mangler hvile (${konflikt.bookingnummer})`);
+            throw new HTTPError(`${helt.heltenavn} er optaget eller mangler hvile (${konflikt.bookingnummer})`, 409);
         }
     }
 }
@@ -66,14 +66,14 @@ export async function opretBooking(data) {
         // 3. Findes missionstypen, og er der nok helte?
         const missionstype = await bookingerRepository.getMissionstype(client, data.missionstype_id);
         if (!missionstype) {
-            throw new HTTPError(404, "Missionstypen findes ikke");
+            throw new HTTPError("Missionstypen findes ikke", 404);
         }
         tjekAntal(missionstype, data.helte.length);
 
         // 4. Hent og lås heltene
         const helte = await bookingerRepository.laasHelte(client, data.helte);
         if (helte.length !== data.helte.length) {
-            throw new HTTPError(404, "En eller flere helte findes ikke");
+            throw new HTTPError("En eller flere helte findes ikke", 404);
         }
 
         // 5. Er heltene ledige?

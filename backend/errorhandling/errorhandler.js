@@ -18,13 +18,13 @@ export default (err, req, res, next) => {
   }
 
   //PostgreSQL fejl
-  if (error.code === "23505") {
+  if (err.code === "23505") {
     status = 409;
     message = "Findes allerede"
-  } else if (error.code === "23503") {
+  } else if (err.code === "23503") {
     status = 409;
     message = "Handlingen bryder en relation til andre data";
-  } else if (error.code === "23502") {
+  } else if (err.code === "23502") {
     status = 400;
     message = "Et påkrævet felt mangler"
   }

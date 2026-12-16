@@ -2,7 +2,7 @@ import { pool } from "../db.js";
 import * as bookingerRepository from "../repositories/bookinger.repositories.js";
 import HTTPError from "../errorhandling/HTTPError.js";
 
-// ========== REGLER ============
+/**********  REGLER *************/
 
 // Regel: Start i fremtiden og højst 48 timers varighed
 function tjekTid(start, slut) {
@@ -50,7 +50,8 @@ function beregnPris(helte, timer, farlighed) {
     return Math.round(pris * 100) / 100;
 }
 
-// ========= OPRET BOOKING ===========
+/************** OPRET BOOKING ************/
+
 export async function opretBooking(data) {
     // 1. Tjek tiden (kræver ikke databasen)
     const start = new Date(data.start_tid);
@@ -109,4 +110,40 @@ export async function opretBooking(data) {
     } finally {
         client.release();               //giv forbindelsen tilbage til poolen
     }
+}
+
+/************** AFBESTIL BOOKING ***************/
+
+export async function afbestilBooking(id) {
+    // 1. Findes bookingen?
+    const booking = await bookingerRepository.getBookingById(id);
+    if (!booking) {
+        throw new HTTPError("booking ikke fundet", 404);
+    }
+
+    // 2. Regel: kun bekræftede bookinger kan afbestilles
+    if (booking.status !== "bekraeftet") {
+        throw new HTTPError(`Bookingen kan ikke afbestilles, da den er ${booking.status}`, 409);
+    }
+
+    // 3. Regel: mission må ikke være startet
+    const nu = new Date();
+    const start = new Date(booking.start_tid);
+    if (start <= nu) {
+        throw new HTTPError("Missionen er allerede startet og kan ikke afbestilles", 409);
+    }
+
+    // 4. Regel: gebyr på 50% hvis der er under 24 til start
+    const timerTilStart = (start - nu) / (1000 * 60 * 60);
+    const pris = Number(booking.pris);
+    const gebyr = timerTilStart < 24 ? Math.round(pris * 0.5 * 100) / 100 : 0;
+
+    // 5. Opdater booking
+    const afbestilt = await bookingerRepository.afbestilBooking(id, gebyr);
+    if (!afbestilt) {
+        // en anden frontend nåede at afbestille den imens
+        throw new HTTPError("Bookingen er allerede blevet afbestilt", 409);
+    }
+
+    return afbestilt;
 }

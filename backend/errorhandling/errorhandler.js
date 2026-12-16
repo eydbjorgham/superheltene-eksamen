@@ -17,6 +17,18 @@ export default (err, req, res, next) => {
     message = issues.map((e) => e.message).join(", ") || "Valideringsfejl";
   }
 
+  //PostgreSQL fejl
+  if (err.code === "23505") {
+    status = 409;
+    message = "Findes allerede"
+  } else if (err.code === "23503") {
+    status = 409;
+    message = "Handlingen bryder en relation til andre data";
+  } else if (err.code === "23502") {
+    status = 400;
+    message = "Et påkrævet felt mangler"
+  }
+
   res.status(status).json({
     error: STATUS_CODES[status] || "Internal Server Error",
     message,

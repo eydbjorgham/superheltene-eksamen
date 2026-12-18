@@ -14,12 +14,15 @@
 --text-p: #000000;
 --bg: #FDF6EC;
 --nav-btn-bg: #3836FD;
+--btn-bg: #FF9F1C;
 --font-h1: 'Faster One', system-ui;
 --font-h2: 'Alan Sans', sans-serif;
 --font-h3: 'Inter', sans-serif;
 --font-h4: 'Alan Sans', sans-serif;
 --font-h5: 'Inter', sans-serif;
 --font-p: 'Inter', sans-serif;
+--font-weight-h5: bold;
+--font-size-h5: 32px;
 
 }
 
@@ -50,14 +53,13 @@ font-family: var(--font-h3);
 }
 h4 {
 font-family: var(--font-h4);
-  font-size: 40px;
+  font-size: 40px; }
 
 h5{
 font-family: var(--font-h5);
   font-size: 32px;
 }
 
-}
 p {
   font-family: var(--font-p);
   font-size: 18px;

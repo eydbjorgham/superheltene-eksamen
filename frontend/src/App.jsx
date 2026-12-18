@@ -6,6 +6,7 @@ import Overskrift from "./components/Overskrift.jsx";
 import Popular from "./components/Popular.jsx";
 import ProductModal from "./components/ProductModal.jsx";
 import Footer from "./components/Footer.jsx";
+import BookingForm from "./components/Bookingform.jsx"
 
 import "./App.css";
 
@@ -18,6 +19,7 @@ function App() {
       <Overskrift title={"Superhelte"} />
       <Popular />
       <ProductModal />
+      <BookingForm />
       <Footer />
     </>
   );

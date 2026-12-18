@@ -5,7 +5,7 @@ export default function Btn({children, onClick}) {
     <button
     type="button"
     onClick={onClick}
-    className="rounded bg-[#F2A541] px-8 py-3 text-sm font-bold uppercase text-black cursor-pointer transition-colors hover:bg-[#d98f2e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+    className="cursor-pointer rounded bg-[var(--btn-bg)] px-8 py-3 font-[family-name:var(--font-h3)] text-sm font-bold uppercase text-[var(--btn-text)] transition-colors hover:bg-[var(--btn-bg-hover)">
       {children}
     </button>
   )

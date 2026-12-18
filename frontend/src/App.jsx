@@ -2,8 +2,9 @@ import { useState } from "react";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
 import Hvem from "./components/Hvem.jsx";
-import ProductModal from "./components/ProductModal.jsx";
 import Popular from "./components/Popular.jsx";
+import ProductModal from "./components/ProductModal.jsx";
+import Footer from "./components/Footer.jsx";
 
 import "./App.css";
 
@@ -15,6 +16,7 @@ function App() {
       <Hvem />
       <Popular />
       <ProductModal />
+      <Footer />
     </>
   );
 }

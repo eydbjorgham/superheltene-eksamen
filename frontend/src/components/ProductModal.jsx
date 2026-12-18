@@ -22,7 +22,7 @@ export default function ProductModal() {
         >
           ✕
         </button> */}
-      <div className="w-[1080px] h-[720px] p-16 m-auto text-[#FDF6EC] bg-[#2D2A32]">
+      <div className="w-[1080px] h-[720px] p-16 m-auto text-[#FDF6EC] rounded-[40px] border bg-[#2D2A32]">
         <div className="flex">
           <div className="w-1/2 flex flex-col justify-between">
             <div>

@@ -5,6 +5,7 @@ import Hvem from "./components/Hvem.jsx";
 import Popular from "./components/Popular.jsx";
 import ProductModal from "./components/ProductModal.jsx";
 import Footer from "./components/Footer.jsx";
+import BookingForm from "./components/Bookingform.jsx"
 
 import "./App.css";
 
@@ -16,6 +17,7 @@ function App() {
       <Hvem />
       <Popular />
       <ProductModal />
+      <BookingForm />
       <Footer />
     </>
   );

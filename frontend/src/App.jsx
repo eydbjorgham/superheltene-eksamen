@@ -1,7 +1,9 @@
 import { useState } from "react";
-import Hero from "./components/Hero.jsx";
 import Nav from "./components/Nav.jsx";
+import Hero from "./components/Hero.jsx";
 import Hvem from "./components/Hvem.jsx";
+import Popular from "./components/Popular.jsx";
+
 
 import "./App.css";
 
@@ -10,7 +12,8 @@ function App() {
     <>
       <Nav />
       <Hero />
-      <Hvem />
+     <Hvem />
+      <Popular />
     </>
   );
 }

@@ -5,7 +5,7 @@ export default function Nav() {
   return (
     <>
       <nav className="flex flex-row items-center justify-between py-5 max-w-[1300px] m-auto">
-        <a href="/index.html">
+        <a href="/">
           <img src="./src/assets/imgs/superhero_logo1024x1024.svg" alt="logo" className="w-[120px] h-auto" />
         </a>
         <div className="flex flex-row gap-4">

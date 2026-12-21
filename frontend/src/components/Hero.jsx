@@ -11,8 +11,8 @@ export default function Hero() {
           BOOK DIN <br /> SUPERHELT <br /> I DAG
         </h1>
         <div className="flex flex-wrap gap-8 my-10">
-          <Btn>Book en mission</Btn>
-          <Btn>Se vores helte</Btn>
+          <Btn to="/booking">Book en mission</Btn>
+          <Btn to="/helte">Se vores helte</Btn>
         </div>
       </div>
     </section>

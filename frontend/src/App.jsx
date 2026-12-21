@@ -1,23 +1,21 @@
-import { useState } from "react";
+import { Routes, Route } from "react-router";
 import Nav from "./components/Nav.jsx";
-import Hero from "./components/Hero.jsx";
-import Hvem from "./components/Hvem.jsx";
-import Popular from "./components/Popular.jsx";
-import ProductModal from "./components/ProductModal.jsx";
+import Forside from "./pages/Forside.jsx";
+import Helte from "./pages/Helte.jsx";
+import Bekraeftelse from "./pages/Bekraeftelse.jsx";
 import Footer from "./components/Footer.jsx";
 import BookingForm from "./components/Bookingform.jsx"
 
-import "./App.css";
 
 function App() {
   return (
     <>
       <Nav />
-      <Hero />
-      <Hvem />
-      <Popular />
-      <ProductModal />
-      <BookingForm />
+      <Routes>
+        <Route path="/" element={<Forside />} />
+        <Route path="/helte" element={<Helte />} />
+        <Route path="/bekraeftelse/:id" element={<Bekraeftelse />} />
+      </Routes>
       <Footer />
     </>
   );

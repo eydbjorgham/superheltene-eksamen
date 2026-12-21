@@ -6,7 +6,6 @@ import Bekraeftelse from "./pages/Bekraeftelse.jsx";
 import Footer from "./components/Footer.jsx";
 import BookingForm from "./components/Bookingform.jsx"
 
-
 function App() {
   return (
     <>

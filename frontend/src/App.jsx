@@ -9,6 +9,7 @@ import Footer from "./components/Footer.jsx";
 import BookingForm from "./components/Bookingform.jsx"
 
 import "./App.css";
+import ProductCard from "./components/ProductCard.jsx";
 
 function App() {
   return (
@@ -18,7 +19,8 @@ function App() {
       <Hvem />
       <Overskrift title={"Superhelte"} />
       <Popular />
-      <ProductModal />
+      <ProductCard />
+      < ProductModal />
       <BookingForm />
       <Footer />
     </>

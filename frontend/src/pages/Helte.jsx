@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Overskrift from "../components/Overskrift";
 import ProductCard from "../components/ProductCard";
+import ProductModal from "../components/ProductModal";
 
 export default function Helte() {
   const [helte, setHelte] = useState([]);
@@ -21,11 +22,16 @@ export default function Helte() {
           <ProductCard
             key={helt.id}
             navn={helt.heltenavn}
-            billede={"http://localhost:3000/billeder/${helt.billede}"}
+            billede={`http://localhost:3000/billeder/${helt.billede}`}
             onClick={() => setValgtHelt(helt)}
           />
         ))}
       </div>
+
+      {valgtHelt && (
+        <ProductModal helt={valgtHelt} onClose={() => setValgtHelt(null)}/>
+      )}
+      
     </main>
   );
 }

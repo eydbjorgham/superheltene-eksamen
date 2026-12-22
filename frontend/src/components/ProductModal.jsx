@@ -10,8 +10,8 @@ export default function ProductModal({helt, by, onClose}) {
   }
 
   return (
-    <section className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={onClose}>
-      <div className="relative w-full max-w-[1080px] max-h-[95vh] text-[#FDF6EC] bg-[#2D2A32] rounded-[40px] border" onClick={(e) => e.stopPropagation()}>
+    <section className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={onClose}>
+      <div className="relative w-full max-w-[1080px] max-h-[95vh] text-[#FDF6EC] bg-[#2D2A32] rounded-[40px]" onClick={(e) => e.stopPropagation()}>
         <button type="button" onClick={onClose} aria-label="Luk" className="absolute top-4 right-4 text-3xl cursor-pointer">
           ✕
         </button>
@@ -35,8 +35,8 @@ export default function ProductModal({helt, by, onClose}) {
                 <p>{helt.univers}</p>
               </div>
               <div>
-                <p className="font-bold capitalize">Svagheder:</p>
-                <p>{svaghed}</p>
+                <p className="font-bold">Svagheder:</p>
+                <p className="capitalize">{svaghed}</p>
               </div>
               <div className="flex gap-2 mt-auto mb-auto">
                 <p className="font-bold">Lokation:</p>{" "}

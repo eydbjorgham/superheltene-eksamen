@@ -13,7 +13,7 @@ export default function Nav() {
         <div className="flex flex-row gap-4">
           <NavLink to="/helte" className={btnStyle}>Helte</NavLink>
           <NavLink to="/booking" className={btnStyle}>Book en mission</NavLink>
-          <NavLink to="/min-booking" className={btnStyle}>Min booking</NavLink>
+          <NavLink to="/minbooking" className={btnStyle}>Min booking</NavLink>
         </div>
       </nav>
     </>

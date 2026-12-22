@@ -1,8 +1,9 @@
-import React from 'react'
-import { useForm } from "react-hook-form";
+import { useState, useEffect, useRef } from 'react';
+import { useNavigate } from "react-router";
+import { useForm, useWatch } from "react-hook-form";
 import Btn from './Btn';
 
-// Fejlbesked der vises over feltet, hvis der er en fejl
+
 function FieldError({ error }) {
   if (!error) return null;
   return <p className="mb-2 text-sm text-red-200">{error.message}</p>;
@@ -27,23 +28,48 @@ function Chevron() {
 }
 
 export default function Bookingform() {
+  const [helte, setHelte] = useState([]);
+  useEffect(() => {
+    fetch("http://localhost:3000/helte")
+      .then((res) => res.json())
+      .then((data) => setHelte(data))
+      .catch((err) => console.error("Kunde ikke hente helte:", err.message));
+  }, []);
+
+
   const form = useForm({
-    // default values for formen
     defaultValues: {
       missionstype: "",
-      helt: "",
+      helt: [],
     },
   });
-  const { register, handleSubmit, formState } = form;
+  const { register, handleSubmit, formState, control } = form;
   const { errors, isSubmitting, isSubmitSuccessful } = formState;
+  const valgteHelte = [].concat(useWatch({control, name: "helt"}) || []);
 
-  const onSubmit = async (data) => {
-    console.log("Form Data:", data);
 
-    // simulerer netværksforsinkelse
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+  const [heltAaben, setHeltAaben] = useState(false);
+  const heltRef = useRef(null);
 
-  };
+  useEffect(() => {
+    const lukUdenfor = (e) => {
+      if (heltRef.current && !heltRef.current.contains(e.target)) setHeltAaben(false);
+    };
+    document.addEventListener("mousedown", lukUdenfor);
+    return () => document.removeEventListener("mousedown", lukUdenfor);
+  }, []);
+
+  const valgteNavne = helte
+    .filter((h) => valgteHelte.includes(String(h.id)))
+    .map((h) => h.heltenavn)
+    .join(", ");
+
+    const navigate = useNavigate();
+
+    const onSubmit = async (data) => {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      navigate("/minbooking", { state: data });
+    };
 
   return (
     <section>
@@ -137,15 +163,37 @@ export default function Bookingform() {
             
             <div>
               <FieldError error={errors.helt} />
-              <div className="relative">
-                <select
-                  className="w-full h-[60px] rounded-lg bg-white px-6 font-bold text-black outline-none placeholder:text-black appearance-none"
-                  {...register("helt", { required: "Vælg en helt" })}
-                >
-                  <option value="" disabled>VÆLG EN ELLER FLERE HELTE (maks 4)</option>
-                  <option value="homelander">Homelander</option>
-                </select>
-                <Chevron />
+              <div className="relative" ref={heltRef}>
+              <button
+                type="button"
+                onClick={() => setHeltAaben((a) => !a)}
+                className="w-full h-[60px] rounded-lg bg-white pl-6 pr-14 text-left font-bold text-black outline-none truncate"
+              >
+                {valgteNavne || "VÆLG EN ELLER FLERE HELTE (maks 4)"}
+              </button>
+              <Chevron />
+              <div className={`absolute left-0 right-0 top-full z-10 mt-1 max-h-[200px] overflow-y-auto rounded-lg bg-white p-4 shadow-lg ${heltAaben ? "" : "hidden"}`}>
+                {helte.map((helt) => {
+                  const erValgt = valgteHelte.includes(String(helt.id));
+                  const maxNaaet = valgteHelte.length >= 4 && !erValgt;
+                  return (
+                    <label
+                      key={helt.id}
+                      className={`flex items-center gap-3 py-1 font-bold text-black ${maxNaaet ? "opacity-40" : "cursor-pointer"}`}
+                    >
+                      <input
+                        type="checkbox"
+                        value={helt.id}
+                        disabled={maxNaaet}
+                        {...register("helt", {
+                          validate: (v) => (v && v.length > 0) || "Vælg mindst én helt",
+                        })}
+                      />
+                      {helt.heltenavn}
+                    </label>
+                  );
+                })}
+              </div>
               </div>
             </div>
             <div className="grid grid-cols-2 items-end gap-x-6">

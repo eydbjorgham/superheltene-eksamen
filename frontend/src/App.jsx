@@ -3,8 +3,10 @@ import Nav from "./components/Nav.jsx";
 import Forside from "./pages/Forside.jsx";
 import Helte from "./pages/Helte.jsx";
 import Bekraeftelse from "./pages/Bekraeftelse.jsx";
-import Footer from "./components/Footer.jsx";
 import MinBooking from "./pages/MinBooking.jsx";
+import Footer from "./components/Footer.jsx";
+
+
 
 function App() {
   return (

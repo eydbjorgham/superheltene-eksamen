@@ -1,9 +1,33 @@
 import React from 'react'
+import { useState, useEffect } from 'react'
+import ProductCard from './ProductCard'
 
 export default function Popular() {
+  const [helte, setHelte] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/helte/populaere")
+    .then((res) => res.json())
+    .then((data) => setHelte(data))
+    .catch((err) => console.error("Kunne ikke hente populære helte:", err.message));
+  }, []);
+
   return (
-    <>
-      <h5 className="text-[color:var(--text-h5)] text-[length:var(--font-size-h5)] font-[family-name:var(--font-h5)] font-[var(--font-weight-h5)] ms-20">Mest populære</h5>
-    </>
+    // <>
+    //   <h5 className="text-[color:var(--text-h5)] text-[length:var(--font-size-h5)] font-[family-name:var(--font-h5)] font-[var(--font-weight-h5)] ms-20">Mest populære</h5>
+    // </>
+
+    <section>
+      <h5 className='mb-6 text-[var(--text-h5)]'>Mest populære helte</h5>
+        <div className="grid grid-cols-2 gap-8 lg:grid-cols-3 mx-auto max-w-6xl mb-8">
+          {helte.map((helt) => (
+            <ProductCard
+            key={helt.id}
+            navn={helt.heltenavn}
+            billede={`http://localhost:3000/billeder/${helt.billede}`}/>
+          ))}
+          </div>
+    
+    </section>
   );
 }

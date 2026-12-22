@@ -15,3 +15,15 @@ export async function getHelteById(id) {
     return result.rows[0];
   }
 }
+
+export async function getPopulaereHelte() {
+  const result = await pool.query(
+    `SELECT h.*, COUNT(bh.booking_id) AS antal_bookinger
+    FROM helte h
+    LEFT JOIN booking_helte bh ON h.id = bh.helt_id
+    GROUP BY h.id
+    ORDER BY antal_bookinger DESC, h.heltenavn ASC
+    LIMIT 6`
+  );
+  return result.rows;
+}

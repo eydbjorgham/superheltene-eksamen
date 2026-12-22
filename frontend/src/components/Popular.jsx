@@ -7,6 +7,18 @@ import Overskrift from './Overskrift';
 export default function Popular() {
   const [helte, setHelte] = useState([]);
 
+    const [valgtHelt, setValgtHelt] = useState(null);
+    const [byer, setByer] = useState([]);
+
+    const valgtBy = byer.find((by) => by.id === valgtHelt?.by_id);
+
+    useEffect(() => {
+      fetch("http://localhost:3000/byer")
+        .then((res) => res.json())
+        .then((data) => setByer(data))
+        .catch((err) => console.error("Kunde ikke hente by:", err.message));
+    }, []);
+
   useEffect(() => {
     fetch("http://localhost:3000/helte/populaere")
     .then((res) => res.json())

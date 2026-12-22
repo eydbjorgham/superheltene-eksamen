@@ -8,8 +8,6 @@ import Overskrift from "./Overskrift";
 export default function Popular() {
   const [helte, setHelte] = useState([]);
   const [valgtHelt, setValgtHelt] = useState(null);
-
-    const [valgtHelt, setValgtHelt] = useState(null);
     const [byer, setByer] = useState([]);
 
     const valgtBy = byer.find((by) => by.id === valgtHelt?.by_id);

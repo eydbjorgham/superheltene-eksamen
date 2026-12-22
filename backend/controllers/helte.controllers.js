@@ -9,10 +9,16 @@ export async function getAllHelte(req, res) {
 
 // GET /helte/:id
 export async function getHelteById(req, res) {
-    const student = await helteRepository.getHelteById(req.params.id);
-    if (student) {
-      res.status(200).json(student);
+    const helt = await helteRepository.getHelteById(req.params.id);
+    if (helt) {
+      res.status(200).json(helt);
     } else {
       res.sendStatus(404);
     }
+}
+
+export async function getPopulaereHelte(req, res) {
+  const populaereHelte = await helteRepository.getPopulaereHelte();
+  res.status(200).json(populaereHelte);
+  
 }

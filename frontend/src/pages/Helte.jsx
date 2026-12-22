@@ -6,12 +6,22 @@ import ProductModal from "../components/ProductModal";
 export default function Helte() {
   const [helte, setHelte] = useState([]);
   const [valgtHelt, setValgtHelt] = useState(null);
+  const [byer, setByer] = useState([]);
+
+  const valgtBy = byer.find((by) => by.id === valgtHelt?.by_id);
+
 
   useEffect(() => {
     fetch("http://localhost:3000/helte")
       .then((res) => res.json())
       .then((data) => setHelte(data))
       .catch((err) => console.error("Kunde ikke hente helte:", err.message));
+  }, []);
+  useEffect(() => {
+    fetch("http://localhost:3000/byer")
+      .then((res) => res.json())
+      .then((data) => setByer(data))
+      .catch((err) => console.error("Kunde ikke hente by:", err.message));
   }, []);
 
   return (
@@ -29,7 +39,7 @@ export default function Helte() {
       </div>
 
       {valgtHelt && (
-        <ProductModal helt={valgtHelt} onClose={() => setValgtHelt(null)}/>
+        <ProductModal helt={valgtHelt} by={valgtBy} onClose={() => setValgtHelt(null)}/>
       )}
       
     </main>

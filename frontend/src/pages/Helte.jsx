@@ -17,7 +17,7 @@ export default function Helte() {
   return (
     <main className="mx-auto max-w-5xl px-6 xl:max-w-7xl 2xl:max-w-[1600px]">
       <Overskrift title="Vores helte" />
-      <div className="grid grid-cols-2 gap-8 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+      <div className="grid grid-cols-2 gap-8 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 mb-8">
         {helte.map((helt) => (
           <ProductCard
             key={helt.id}

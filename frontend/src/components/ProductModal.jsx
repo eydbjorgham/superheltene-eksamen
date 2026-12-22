@@ -35,7 +35,7 @@ export default function ProductModal({helt, by, onClose}) {
                 <p>{helt.univers}</p>
               </div>
               <div>
-                <p className="font-bold">Svagheder:</p>
+                <p className="font-bold capitalize">Svagheder:</p>
                 <p>{svaghed}</p>
               </div>
               <div className="flex gap-2 mt-auto mb-auto">
